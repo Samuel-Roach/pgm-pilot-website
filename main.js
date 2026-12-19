@@ -52,29 +52,37 @@ function downloadButton(asset, label) {
   return a;
 }
 
+// The buttons start disabled ("Coming soon"). They're enabled once a release
+// with files is found, or pointed at the releases page if GitHub can't be asked.
+function enable(a, href, label) {
+  a.href = href;
+  a.removeAttribute("aria-disabled");
+  if (label) a.querySelector("span").textContent = label;
+}
+
+function releasesPage() {
+  enable(document.getElementById("primary-download"), RELEASES, "Download");
+  document.querySelectorAll(".platform [data-link]").forEach((a) => enable(a, RELEASES, "Download"));
+}
+
 async function fillDownloads() {
   const os = visitorOs();
   const primary = document.getElementById("primary-download");
-  const primaryLabel = document.getElementById("primary-label");
   const meta = document.getElementById("release-meta");
 
-  if (os) {
-    primaryLabel.textContent = `Download for ${OS_NAMES[os]}`;
-    document.querySelector(`.platform[data-os="${os}"]`)?.classList.add("current");
-  }
+  if (os) document.querySelector(`.platform[data-os="${os}"]`)?.classList.add("current");
 
   let release;
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } });
-    if (res.status === 404) {
-      meta.textContent = "No release yet: the first builds will appear on GitHub Releases.";
-      return;
-    }
-    if (!res.ok) return;
+    if (res.status === 404) return;
+    if (!res.ok) return releasesPage();
     release = await res.json();
   } catch {
-    return;
+    return releasesPage();
   }
+
+  if (!(release.assets || []).some((a) => osOf(a.name))) return;
 
   const byOs = { mac: [], windows: [], linux: [] };
   for (const asset of release.assets || []) {
@@ -110,13 +118,13 @@ async function fillDownloads() {
 
   const mine = os && byOs[os][0];
   if (mine) {
-    primary.href = mine.browser_download_url;
+    enable(primary, mine.browser_download_url, `Download for ${OS_NAMES[os]}`);
     meta.textContent = [version, date, megabytes(mine.size)].filter(Boolean).join(" · ");
   } else {
-    primary.href = RELEASES + "/latest";
+    enable(primary, RELEASES + "/latest", "Download");
     meta.textContent = [version, date].filter(Boolean).join(" · ") || meta.textContent;
   }
-  document.getElementById("download-sub").textContent = `${version ? version + ": " : ""}one file for each system. There's no installer.`;
+  document.getElementById("download-sub").textContent = `${version ? version + ": " : ""}one file for each system. There's no\u00a0installer.`;
 }
 
 function revealFeatures() {
@@ -136,23 +144,64 @@ function revealFeatures() {
   rows.forEach((r) => io.observe(r));
 }
 
+// Joins the last two words of a block with a no-break space, so a line never
+// holds a single word on its own. CSS text-wrap does this in newer browsers.
+function keepLastWordsTogether(root = document) {
+  root.querySelectorAll("h1, h2, h3, p, li, dd").forEach((el) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    // The space before the final word: look back through the text nodes,
+    // skipping trailing whitespace, until one holds a space.
+    let seenWord = false;
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const t = texts[i].nodeValue;
+      const trimmed = seenWord ? t : t.replace(/\s+$/, "");
+      if (!seenWord && trimmed.length === 0) continue;
+      const at = trimmed.lastIndexOf(" ", seenWord ? undefined : trimmed.length - 1);
+      if (at >= 0) {
+        texts[i].nodeValue = t.slice(0, at) + "\u00a0" + t.slice(at + 1);
+        break;
+      }
+      seenWord = true;
+    }
+  });
+}
+
+keepLastWordsTogether();
 revealFeatures();
 if (document.getElementById("platforms")) fillDownloads();
 
-// Docs: mark the contents entry for the section being read; on phones the
-// contents start folded.
-(function docsToc() {
-  const toc = document.querySelector(".toc");
-  if (!toc) return;
-  if (window.matchMedia("(max-width: 860px)").matches) toc.querySelector("details")?.removeAttribute("open");
-  const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      links.forEach((a) => a.classList.remove("here"));
-      links.get(e.target.id)?.classList.add("here");
+// Docs: mark the contents entry for the part being read. The contents are
+// always open beside the text, and start folded when they sit above it.
+(function docsContents() {
+  const box = document.querySelector(".contents");
+  if (!box) return;
+  const narrow = window.matchMedia("(max-width: 960px)");
+  const fit = () => (narrow.matches ? box.removeAttribute("open") : box.setAttribute("open", ""));
+  fit();
+  narrow.addEventListener("change", fit);
+  box.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => narrow.matches && box.removeAttribute("open")));
+
+  const links = new Map([...box.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  const targets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  // The current part is the last heading that has scrolled past a line near
+  // the top; a sub-heading also marks the section it's in.
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let current = targets[0];
+    for (const t of targets) {
+      const el = t.tagName === "SECTION" ? t.querySelector("h2") || t : t;
+      if (el.getBoundingClientRect().top <= 140) current = t;
     }
-  }, { rootMargin: "-20% 0px -70% 0px" });
-  document.querySelectorAll(".doc section[id]").forEach((s) => io.observe(s));
+    links.forEach((a) => a.classList.remove("here"));
+    links.get(current.id)?.classList.add("here");
+    const section = current.closest("section");
+    if (section && section.id !== current.id) links.get(section.id)?.classList.add("here");
+  };
+  window.addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(mark); }
+  }, { passive: true });
+  mark();
 })();

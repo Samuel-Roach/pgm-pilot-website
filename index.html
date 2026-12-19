@@ -7,15 +7,15 @@
   <meta name="description" content="Open a Minecraft world, draw its regions in 3D, fill in teams, kits and objectives as forms, and export a folder PGM can load. For macOS, Windows and Linux.">
   <meta property="og:title" content="PGM Pilot">
   <meta property="og:description" content="A desktop editor for PGM maps, for macOS, Windows and Linux.">
-  <meta property="og:image" content="https://pgm-pilot.samuel-roach.com/assets/shots/hero.jpg">
+  <meta property="og:image" content="https://pgm-pilot.samuel-roach.com/assets/shots/grande-hero.jpg">
   <meta property="og:url" content="https://pgm-pilot.samuel-roach.com/">
   <meta name="theme-color" content="#0e1012">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexSerif-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -40,16 +40,16 @@
         <h1 class="enter" style="--i:0">A desktop editor for PGM maps</h1>
         <p class="lead enter" style="--i:1">Open a Minecraft world, draw its regions in 3D, fill in teams, kits and objectives, and export a folder PGM can load. The forms and the map.xml are two views of the same file, so you can use whichever suits the job.</p>
         <div class="cta enter" style="--i:2">
-          <a class="button primary" id="primary-download" href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
+          <a class="button primary" id="primary-download" aria-disabled="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>
-            <span id="primary-label">Download</span>
+            <span id="primary-label">Coming soon</span>
           </a>
           <a class="button quiet" href="docs.html">Read the docs</a>
         </div>
         <p class="meta enter" style="--i:3" id="release-meta">macOS, Windows and Linux</p>
       </div>
       <figure class="shot hero-shot enter" style="--i:4">
-        <img src="assets/shots/hero.jpg" width="2400" height="1244" alt="PGM Pilot's Regions view of Grande by Obelistics: the map in 3D, the region list on the left, the selected spawn's rules on the right and map.xml below.">
+        <img src="assets/shots/grande-hero.jpg" width="2400" height="1244" alt="PGM Pilot's Regions view of Grande by Obelistics: the map in 3D, the region list on the left, the selected spawn's rules on the right and map.xml below.">
       </figure>
     </section>
 
@@ -59,7 +59,7 @@
           <h2>Regions in 3D</h2>
           <p>Draw cuboids, cylinders, spheres, rectangles, circles, blocks and points on the world itself, or type the coordinates. Combine them into unions, subtract one from another, and give each a role, such as a team's spawn or a protected area.</p>
         </div>
-        <figure class="shot"><img src="assets/shots/regions.jpg" loading="lazy" width="1800" height="655" alt="Grande in the 3D view with blue-spawn selected and its details in the inspector."></figure>
+        <figure class="shot"><img src="assets/shots/grande-regions.jpg" loading="lazy" width="1800" height="655" alt="Grande in the 3D view with blue-spawn selected and its details in the inspector."></figure>
       </article>
 
       <article class="feature flip">
@@ -67,7 +67,7 @@
           <h2>Modules as forms</h2>
           <p>Teams, spawns, kits, filters and objectives each have a page of fields. Kits are laid out as an inventory. Anything the forms don't cover can be edited in map.xml, which updates as you work.</p>
         </div>
-        <figure class="shot"><img src="assets/shots/kit.jpg" loading="lazy" width="1110" height="1060" alt="Grande's spawn kit as an inventory, with the iron sword in the first hotbar slot selected."></figure>
+        <figure class="shot"><img src="assets/shots/grande-kit.jpg" loading="lazy" width="1110" height="1060" alt="Grande's spawn kit as an inventory, with the iron sword in the first hotbar slot selected."></figure>
       </article>
 
       <article class="feature">
@@ -75,7 +75,7 @@
           <h2>Prune and export</h2>
           <p>Remove the chunks you don't need, then export level.dat, the region files, map.xml and a map.png into a new folder. The map.png can be rendered from the world or chosen from a file. The world you opened isn't changed.</p>
         </div>
-        <figure class="shot"><img src="assets/shots/export.jpg" loading="lazy" width="1800" height="1190" alt="The Export page for Midnight Picnic by Obelistics, with its checks and a rendered map.png."></figure>
+        <figure class="shot"><img src="assets/shots/picnic-export.jpg" loading="lazy" width="1800" height="1190" alt="The Export page for Midnight Picnic by Obelistics, with its checks and a rendered map.png."></figure>
       </article>
     </section>
 
@@ -88,22 +88,22 @@
         <li class="platform" data-os="mac">
           <div class="platform-name">macOS</div>
           <div class="platform-file" data-file>Apple silicon and Intel</div>
-          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          <a class="button" data-link aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Coming soon</span>
           </a>
         </li>
         <li class="platform" data-os="windows">
           <div class="platform-name">Windows</div>
           <div class="platform-file" data-file>Windows 10 and 11, 64-bit</div>
-          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          <a class="button" data-link aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Coming soon</span>
           </a>
         </li>
         <li class="platform" data-os="linux">
           <div class="platform-name">Linux</div>
           <div class="platform-file" data-file>x86-64</div>
-          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          <a class="button" data-link aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Coming soon</span>
           </a>
         </li>
       </ul>

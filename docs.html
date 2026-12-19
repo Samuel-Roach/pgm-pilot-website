@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexSerif-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body class="docs-page">
   <header class="bar">
@@ -30,31 +30,58 @@
     </div>
   </header>
 
-  <div class="wrap docs">
-    <nav class="toc" aria-label="Contents">
-      <details open>
+  <div class="docs">
+    <aside class="sidebar">
+      <details class="contents" open>
         <summary>Contents</summary>
-        <ol>
-          <li><a href="#start">Open a world</a></li>
-          <li><a href="#layout">Finding your way</a></li>
-          <li><a href="#info">Map info and authors</a></li>
-          <li><a href="#teams">Teams</a></li>
-          <li><a href="#regions">Regions</a></li>
-          <li><a href="#spawns">Spawns</a></li>
-          <li><a href="#kits">Kits</a></li>
-          <li><a href="#objectives">Objectives</a></li>
-          <li><a href="#rules">Filters and rules</a></li>
-          <li><a href="#prune">Prune</a></li>
-          <li><a href="#export">Export</a></li>
-          <li><a href="#xml">Editing map.xml</a></li>
-          <li><a href="#keys">Shortcuts</a></li>
-        </ol>
+        <nav aria-label="Contents">
+          <p class="group">Getting started</p>
+          <ul>
+            <li><a href="#start">Open a world</a></li>
+            <li><a href="#layout">Finding your way</a></li>
+          </ul>
+          <p class="group">Building a map</p>
+          <ul>
+            <li><a href="#info">Map info and authors</a></li>
+            <li><a href="#teams">Teams</a></li>
+            <li><a href="#regions">Regions</a>
+              <ul>
+                <li><a href="#draw">Draw a region</a></li>
+                <li><a href="#edit">Edit a region</a></li>
+                <li><a href="#combine">Combine regions</a></li>
+              </ul>
+            </li>
+            <li><a href="#spawns">Spawns</a></li>
+            <li><a href="#kits">Kits</a></li>
+            <li><a href="#objectives">Objectives</a>
+              <ul>
+                <li><a href="#wool">Wool</a></li>
+                <li><a href="#monuments">Monuments</a></li>
+                <li><a href="#cores">Cores</a></li>
+                <li><a href="#control-points">Control points</a></li>
+              </ul>
+            </li>
+            <li><a href="#rules">Filters and rules</a></li>
+          </ul>
+          <p class="group">Finishing</p>
+          <ul>
+            <li><a href="#prune">Prune</a></li>
+            <li><a href="#export">Export</a></li>
+          </ul>
+          <p class="group">Reference</p>
+          <ul>
+            <li><a href="#xml">Editing map.xml</a></li>
+            <li><a href="#keys">Shortcuts</a></li>
+          </ul>
+        </nav>
       </details>
-    </nav>
+    </aside>
 
     <main class="doc">
-      <h1>Docs</h1>
+      <header class="doc-head">
+        <h1>Docs</h1>
       <p class="lead">How to make a basic PGM map: teams, spawns, kits, an objective and the rules around them, then a folder ready for the server. The screenshots show maps by Obelistics.</p>
+      </header>
 
       <section id="start">
         <h2>Open a world</h2>
@@ -93,7 +120,7 @@
 
       <section id="regions">
         <h2>Regions</h2>
-        <h3>Draw a region</h3>
+        <h3 id="draw">Draw a region</h3>
         <ol class="steps">
           <li>Open <b>Regions</b>. Pick a shape from the tool palette on the left of the view, or press its key.</li>
           <li>Press on a block where the region starts and drag out its footprint.</li>
@@ -102,12 +129,12 @@
         <p>Points and blocks take a single click. <kbd>Esc</kbd> cancels a shape you're drawing and <kbd>V</kbd> goes back to selecting.</p>
         <figure class="shot"><img src="assets/docs/draw.jpg" loading="lazy" width="2000" height="1037" alt="Grande in the Regions view with nothing selected; the inspector lists the shapes and their keys."></figure>
 
-        <h3>Edit a region</h3>
+        <h3 id="edit">Edit a region</h3>
         <p>Click a region in the view or in the list to select it. The inspector on the right shows its bounds, which you can type into, and its id. <b>Used by</b> lists everything in the map that refers to it.</p>
         <p>Set a <b>Role</b> to say what the region is for: a team spawn, an observer spawn, an objective, a protected area or a kit area.</p>
         <figure class="shot"><img src="assets/docs/region.jpg" loading="lazy" width="2000" height="1037" alt="Grande's blue-spawn selected: its members, where it's used and the two rules on it."></figure>
 
-        <h3>Combine regions</h3>
+        <h3 id="combine">Combine regions</h3>
         <p>With a region selected, <b>Combine</b> makes a union with another region, subtracts one from the other, or keeps only where they overlap. <b>+ Region</b> adds another shape to a union.</p>
         <p>Right-click a region to duplicate it, turned by 90°, 180° or 270° or mirrored, about the middle of the map. That's the quickest way to build the second team's side from the first. To turn about a different point, set <b>Map centre</b> in the <b>Layers</b> popover.</p>
         <p>Drag regions onto <b>Folder</b> in the list to group them.</p>
@@ -117,7 +144,7 @@
         <h2>Spawns</h2>
         <p>Open <b>Modules</b>, then <b>Spawns</b>. Each team needs a spawn, and observers need one too. For each spawn, choose the team, the region players appear in (often a point or a small cylinder) and the kit they get.</p>
         <p>The direction players face is the spawn's yaw. In <b>Regions</b>, select the spawn's region to see an arrow for it: drag the arrow to turn it, or use <b>Use camera direction</b> to face the way you're looking.</p>
-        <figure class="shot"><img src="assets/docs/spawns.jpg" loading="lazy" width="1604" height="1466" alt="Grande's Spawns page: settings for all spawns, then blue-team's spawn with its region and yaw."></figure>
+        <figure class="shot"><img src="assets/docs/spawns.jpg" loading="lazy" width="1604" height="1000" alt="Grande's Spawns page: settings for all spawns, then blue-team's spawn with its region and yaw."></figure>
       </section>
 
       <section id="kits">
@@ -125,28 +152,28 @@
         <p>Open <b>Kits</b>. Each kit is shown as an inventory: armour down the left, the 27 inventory slots, then the hotbar.</p>
         <p>Click a slot to fill it. Search for the material, then set the amount, whether it's unbreakable, and any enchantments. Drag items to move them between slots. <b>+ Property</b> adds settings to the kit itself, such as clearing the inventory first.</p>
         <p>A kit can be given to a team through its spawn, or to players who enter a region with the <b>Kit area</b> role.</p>
-        <figure class="shot"><img src="assets/docs/kits.jpg" loading="lazy" width="1604" height="1466" alt="Grande's spawn kit: an inventory with an iron sword selected in the first hotbar slot."></figure>
+        <figure class="shot"><img src="assets/docs/kits.jpg" loading="lazy" width="1604" height="1110" alt="Grande's spawn kit: an inventory with an iron sword selected in the first hotbar slot."></figure>
       </section>
 
       <section id="objectives">
         <h2>Objectives</h2>
         <p>If the map doesn't have the objective you want yet, use <b>Add module</b> at the bottom of the list on the left. Each module's page starts with settings shared by all of its entries (<b>For all of them</b>), followed by the entries themselves. Use the <b>+</b> buttons at the bottom of the page to add another entry.</p>
 
-        <h3>Wool</h3>
+        <h3 id="wool">Wool</h3>
         <p>For each wool, set the team that captures it, its colour, the wool room's location and the monument where it's placed.</p>
-        <figure class="shot"><img src="assets/docs/wools.jpg" loading="lazy" width="1604" height="1466" alt="Dorreak's Wools page: settings for all wools, then the cyan wool with its colour and location."></figure>
+        <figure class="shot"><img src="assets/docs/wools.jpg" loading="lazy" width="1604" height="1120" alt="Dorreak's Wools page: settings for all wools, then the cyan wool with its colour and location."></figure>
 
-        <h3>Monuments</h3>
+        <h3 id="monuments">Monuments</h3>
         <p>Monuments are PGM's destroyables. Set the owning team, the region of blocks that make it up, which materials count, and how much has to be broken to complete it.</p>
-        <figure class="shot"><img src="assets/docs/monuments.jpg" loading="lazy" width="1604" height="1466" alt="Grande's Monuments page: shared settings, then blue-team's monument and its region."></figure>
+        <figure class="shot"><img src="assets/docs/monuments.jpg" loading="lazy" width="1604" height="1120" alt="Grande's Monuments page: shared settings, then blue-team's monument and its region."></figure>
 
-        <h3>Cores</h3>
+        <h3 id="cores">Cores</h3>
         <p>Set the team, the core's region, its material and how far the lava has to leak.</p>
-        <figure class="shot"><img src="assets/docs/cores.jpg" loading="lazy" width="1604" height="1466" alt="Grande's Cores page: obsidian, a leak of 6, then blue-team's core."></figure>
+        <figure class="shot"><img src="assets/docs/cores.jpg" loading="lazy" width="1604" height="1000" alt="Grande's Cores page: obsidian, a leak of 6, then blue-team's core."></figure>
 
-        <h3>Control points</h3>
+        <h3 id="control-points">Control points</h3>
         <p>Give each point a name and a capture region, and set how long it takes to capture. Scoring is set once for all points.</p>
-        <figure class="shot"><img src="assets/docs/control-points.jpg" loading="lazy" width="1604" height="1466" alt="Kaskai KotH's Control points page: shared settings, then Mid Point with its capture time."></figure>
+        <figure class="shot"><img src="assets/docs/control-points.jpg" loading="lazy" width="1604" height="1080" alt="Kaskai KotH's Control points page: shared settings, then Mid Point with its capture time."></figure>
       </section>
 
       <section id="rules">
