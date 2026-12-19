@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PGM Pilot · a desktop editor for PGM maps</title>
+  <meta name="description" content="Open a Minecraft world, draw its regions in 3D, fill in teams, kits and objectives as forms, and export a folder PGM can load. For macOS, Windows and Linux.">
+  <meta property="og:title" content="PGM Pilot">
+  <meta property="og:description" content="A desktop editor for PGM maps. Draw regions in 3D, edit every module as a form, export what PGM loads.">
+  <meta property="og:image" content="https://pgm-pilot.samuel-roach.com/assets/shots/3d.jpg">
+  <meta property="og:url" content="https://pgm-pilot.samuel-roach.com/">
+  <meta name="theme-color" content="#0e1012">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSerif-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="./" aria-label="PGM Pilot home">
+        <img src="assets/icon.svg" alt="" width="28" height="28">
+        <span>PGM Pilot</span>
+      </a>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a class="icon-link" href="https://github.com/Samuel-Roach/pgm-pilot" aria-label="Source on GitHub" title="Source on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1 class="enter" style="--i:0">Build PGM maps by sight, not by XML.</h1>
+        <p class="lead enter" style="--i:1">PGM Pilot opens a Minecraft world, lets you draw its regions in 3D and fill in teams, kits and objectives as forms, then exports a folder PGM can load. The map.xml follows every change, and every edit to it shows up in the forms.</p>
+        <div class="cta enter" style="--i:2">
+          <a class="button primary" id="primary-download" href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>
+            <span id="primary-label">Download</span>
+          </a>
+          <a class="button quiet" href="#download">Other platforms</a>
+        </div>
+        <p class="meta enter" style="--i:3" id="release-meta">macOS, Windows and Linux · one file, nothing to install</p>
+      </div>
+      <figure class="shot hero-shot enter" style="--i:4">
+        <img src="assets/shots/3d.jpg" width="2000" height="1145" alt="PGM Pilot's Regions view: a map in 3D with a selected region outlined, the region list on the left, its bounds and rules on the right and map.xml below.">
+      </figure>
+    </section>
+
+    <section class="features wrap" id="features">
+      <article class="feature">
+        <div class="feature-text">
+          <h2>Draw regions where they are</h2>
+          <p>Drag out cuboids, cylinders, spheres and points over the real terrain, then type exact bounds if you want them. Combine regions into unions, subtractions and overlaps, file them into folders, and give each one a role: a team's spawn, a protected area, an objective.</p>
+          <ul class="ticks">
+            <li>Spawns show which way players face; drag the arrow to turn them</li>
+            <li>Turn or mirror a copy of a region about the map's centre</li>
+            <li>Rules on a region (who may enter, build or leave) sit beside it</li>
+          </ul>
+        </div>
+        <figure class="shot"><img src="assets/shots/regions.jpg" loading="lazy" width="1800" height="659" alt="A region selected in the 3D view, with its bounds, role and rules in the inspector."></figure>
+      </article>
+
+      <article class="feature flip">
+        <div class="feature-text">
+          <h2>Every module as a form</h2>
+          <p>Teams, spawns, filters, wools, monuments, control points and the rest each get a page of plain fields. References are picked from what the map defines, settings shared by a whole module are set once, and kits are laid out as an inventory with the items' own icons.</p>
+          <ul class="ticks">
+            <li>Fields that aren't valid shake and aren't saved</li>
+            <li>Renaming an id renames it everywhere it's used</li>
+            <li>Unused filters and broken references are flagged as you go</li>
+          </ul>
+        </div>
+        <figure class="shot"><img src="assets/shots/kit.jpg" loading="lazy" width="1600" height="1120" alt="A kit laid out as a Minecraft inventory, the selected iron sword's material, amount and enchantments beside it."></figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature-text">
+          <h2>Export only what PGM loads</h2>
+          <p>Prune the chunks you don't need, then export a fresh folder with level.dat, the region files, map.xml and a map.png. The picture is rendered from the map for you at PGM's 290 × 246, or you can use your own. The world you opened is never changed.</p>
+          <ul class="ticks">
+            <li>Checks before you export: references, proto, the terrain's folder</li>
+            <li>Keep chunks near regions in one click, or drop empty ones</li>
+            <li>Minecraft 1.8 to current worlds</li>
+          </ul>
+        </div>
+        <figure class="shot"><img src="assets/shots/export.jpg" loading="lazy" width="1538" height="1600" alt="The Export page: checks passed and a rendered isometric map.png of the map."></figure>
+      </article>
+    </section>
+
+    <section class="download wrap" id="download">
+      <div class="download-head">
+        <h2>Download</h2>
+        <p class="sub" id="download-sub">One file for each system. Download it and run it; there's nothing to install.</p>
+      </div>
+      <ul class="platforms" id="platforms">
+        <li class="platform" data-os="mac">
+          <div class="platform-name">macOS</div>
+          <div class="platform-file" data-file>Apple silicon and Intel</div>
+          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          </a>
+        </li>
+        <li class="platform" data-os="windows">
+          <div class="platform-name">Windows</div>
+          <div class="platform-file" data-file>Windows 10 and 11, 64-bit</div>
+          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          </a>
+        </li>
+        <li class="platform" data-os="linux">
+          <div class="platform-name">Linux</div>
+          <div class="platform-file" data-file>x86-64</div>
+          <a class="button" data-link href="https://github.com/Samuel-Roach/pgm-pilot/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>Download</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="notes">
+        <div class="note">
+          <h3>First run</h3>
+          <p><strong>macOS:</strong> if macOS says it can't check the app, right-click it and choose Open.</p>
+          <p><strong>Windows:</strong> if SmartScreen stops it, choose More info, then Run anyway.</p>
+          <p><strong>Linux:</strong> make the file runnable first.</p>
+          <pre><code>chmod +x pgm-pilot-linux-x86_64
+./pgm-pilot-linux-x86_64</code></pre>
+        </div>
+        <div class="note">
+          <h3>Textures</h3>
+          <p>Blocks and items are drawn with textures read from your own Minecraft Java install when one is found. Nothing from Mojang ships with PGM Pilot.</p>
+          <h3>Every release</h3>
+          <p>Builds, notes and older versions are on <a href="https://github.com/Samuel-Roach/pgm-pilot/releases">GitHub Releases</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>PGM Pilot is made by <a href="https://samuel-roach.com">Samuel Roach</a>. It is not affiliated with Mojang, Microsoft or PGMDev.</p>
+      <p><a href="https://github.com/Samuel-Roach/pgm-pilot">Source</a> · <a href="assets/fonts/OFL-IBM-Plex.txt">Font licence</a></p>
+    </div>
+  </footer>
+</body>
+</html>
