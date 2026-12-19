@@ -116,7 +116,7 @@ async function fillDownloads() {
     primary.href = RELEASES + "/latest";
     meta.textContent = [version, date].filter(Boolean).join(" · ") || meta.textContent;
   }
-  document.getElementById("download-sub").textContent = `${version ? version + ": " : ""}one file for each system. Download it and run it; there's nothing to install.`;
+  document.getElementById("download-sub").textContent = `${version ? version + ": " : ""}one file for each system. There's no installer.`;
 }
 
 function revealFeatures() {
@@ -137,4 +137,22 @@ function revealFeatures() {
 }
 
 revealFeatures();
-fillDownloads();
+if (document.getElementById("platforms")) fillDownloads();
+
+// Docs: mark the contents entry for the section being read; on phones the
+// contents start folded.
+(function docsToc() {
+  const toc = document.querySelector(".toc");
+  if (!toc) return;
+  if (window.matchMedia("(max-width: 860px)").matches) toc.querySelector("details")?.removeAttribute("open");
+  const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      links.forEach((a) => a.classList.remove("here"));
+      links.get(e.target.id)?.classList.add("here");
+    }
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".doc section[id]").forEach((s) => io.observe(s));
+})();
