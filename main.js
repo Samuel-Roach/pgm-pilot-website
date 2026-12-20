@@ -205,3 +205,17 @@ if (document.getElementById("platforms")) fillDownloads();
   }, { passive: true });
   mark();
 })();
+
+// The demo loop plays muted on its own. Anyone who asks for less motion gets
+// the still poster and play controls instead.
+(() => {
+  const video = document.querySelector(".hero-shot video");
+  if (!video) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const apply = () => {
+    if (still.matches) { video.pause(); video.removeAttribute("autoplay"); video.controls = true; }
+    else { video.controls = false; video.play().catch(() => { video.controls = true; }); }
+  };
+  apply();
+  still.addEventListener("change", apply);
+})();
