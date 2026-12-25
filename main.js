@@ -124,7 +124,10 @@ async function fillDownloads() {
     enable(primary, RELEASES + "/latest", "Download");
     meta.textContent = [version, date].filter(Boolean).join(" · ") || meta.textContent;
   }
-  document.getElementById("download-sub").textContent = `${version ? version + ": " : ""}one file for each system. There's no\u00a0installer.`;
+  const ready = Object.keys(byOs).filter((o) => byOs[o].length).map((o) => OS_NAMES[o]);
+  const later = Object.keys(byOs).filter((o) => !byOs[o].length).map((o) => OS_NAMES[o]);
+  const list = (names) => names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0];
+  document.getElementById("download-sub").textContent = `${version ? version + " for " : "For "}${list(ready)}.` + (later.length ? ` ${list(later)} to\u00a0follow.` : "");
 }
 
 function revealFeatures() {
@@ -157,7 +160,8 @@ function keepLastWordsTogether(root = document) {
     for (let i = texts.length - 1; i >= 0; i--) {
       const t = texts[i].nodeValue;
       const trimmed = seenWord ? t : t.replace(/\s+$/, "");
-      if (!seenWord && trimmed.length === 0) continue;
+      // Whitespace between elements, such as between list items, stays as it is.
+      if (t.trim().length === 0) continue;
       const at = trimmed.lastIndexOf(" ", seenWord ? undefined : trimmed.length - 1);
       if (at >= 0) {
         texts[i].nodeValue = t.slice(0, at) + "\u00a0" + t.slice(at + 1);

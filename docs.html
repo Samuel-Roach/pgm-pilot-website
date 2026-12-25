@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Docs · PGM Pilot</title>
-  <meta name="description" content="How to make a PGM map in PGM Pilot: open a world, add teams, regions, spawns, kits and objectives, then prune and export.">
+  <meta name="description" content="How to make a PGM map in PGM Pilot: open a world, add teams, regions, spawns, kits, objectives and rules, then prune and export.">
   <meta name="theme-color" content="#0e1012">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/IBMPlexSerif-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="main.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="main.js?v=7" defer></script>
 </head>
 <body class="docs-page">
   <header class="bar">
@@ -38,7 +38,15 @@
           <p class="group">Getting started</p>
           <ul>
             <li><a href="#start">Open a world</a></li>
+            <li><a href="#save">Save your work</a></li>
             <li><a href="#layout">Finding your way</a></li>
+            <li><a href="#view">The 3D view</a>
+              <ul>
+                <li><a href="#move">Move the camera</a></li>
+                <li><a href="#layers">Layers and views</a></li>
+                <li><a href="#xray">X-ray</a></li>
+              </ul>
+            </li>
           </ul>
           <p class="group">Building a map</p>
           <ul>
@@ -47,12 +55,16 @@
             <li><a href="#regions">Regions</a>
               <ul>
                 <li><a href="#draw">Draw a region</a></li>
-                <li><a href="#edit">Edit a region</a></li>
+                <li><a href="#edit">Change its size</a></li>
+                <li><a href="#role">Give it a role</a></li>
                 <li><a href="#combine">Combine regions</a></li>
+                <li><a href="#mirror">Copy one side to the other</a></li>
+                <li><a href="#organise">Folders and hiding</a></li>
               </ul>
             </li>
             <li><a href="#spawns">Spawns</a></li>
             <li><a href="#kits">Kits</a></li>
+            <li><a href="#modules">Module pages</a></li>
             <li><a href="#objectives">Objectives</a>
               <ul>
                 <li><a href="#wool">Wool</a></li>
@@ -61,7 +73,8 @@
                 <li><a href="#control-points">Control points</a></li>
               </ul>
             </li>
-            <li><a href="#rules">Filters and rules</a></li>
+            <li><a href="#filters">Filters</a></li>
+            <li><a href="#rules">Rules</a></li>
           </ul>
           <p class="group">Finishing</p>
           <ul>
@@ -71,6 +84,9 @@
           <p class="group">Reference</p>
           <ul>
             <li><a href="#xml">Editing map.xml</a></li>
+            <li><a href="#changes">Changes since you opened it</a></li>
+            <li><a href="#includes">Includes and proto versions</a></li>
+            <li><a href="#updates">Updates and problems</a></li>
             <li><a href="#keys">Shortcuts</a></li>
           </ul>
         </nav>
@@ -80,136 +96,333 @@
     <main class="doc">
       <header class="doc-head">
         <h1>Docs</h1>
-      <p class="lead">How to make a basic PGM map: teams, spawns, kits, an objective and the rules around them, then a folder ready for the server. The screenshots show maps by Obelistics.</p>
+        <p class="lead">How to make a PGM map in PGM Pilot, from opening the world to exporting a folder for the server. Click any screenshot to see it full size. The screenshots show maps by Obelistics.</p>
       </header>
 
       <section id="start">
         <h2>Open a world</h2>
-        <p>Start PGM Pilot and drop a world folder onto the window, or click to browse for one. Recent worlds are listed underneath.</p>
-        <p>If the world already has a map.xml, it's read as it is. If not, pick a gamemode template and PGM Pilot starts a map.xml with the modules that gamemode usually uses, leaving the spawns, regions and objectives for you to draw.</p>
-        <p>Save map.xml with <kbd>⌘S</kbd>. Nothing else in the world folder is changed: pruning and exporting write a new folder.</p>
-        <p class="aside">Blocks and items use textures from your Minecraft Java install. If none is found, item icons are drawn as outlines.</p>
+        <p>PGM Pilot opens Minecraft Java worlds from 1.8 onwards. It never changes the world you open: pruning and exporting write new folders, and saving writes only map.xml.</p>
+        <ol class="steps">
+          <li>Start PGM Pilot. The window opens on <b>Open a world</b>.</li>
+          <li>Drop a world folder onto the box, or click the box to choose one (<kbd>⌘O</kbd>). Worlds you've opened before are listed under <b>Recent</b>.</li>
+          <li>Check the summary on the right: the Minecraft version, the number of region files, the size and the map.xml PGM Pilot found.</li>
+          <li>Click <b>Open</b> to work on that map.xml, or <b>Start a new map.xml</b> to begin again from a gamemode template. The existing map.xml is only replaced when you save.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/open.jpg?v=0.1.0"><img src="assets/docs/open.jpg?v=0.1.0" loading="lazy" width="1800" height="803" alt="Open a world, with Grande DTM chosen from Recent: Minecraft 1.11.1, 4 region files, 3.0 MB and a map.xml for proto 1.4.2, then the Open and Start a new map.xml buttons."></a></figure>
+
+        <h3 id="template">Start from a gamemode template</h3>
+        <p>If the world has no map.xml, or you chose <b>Start a new map.xml</b>:</p>
+        <ol class="steps">
+          <li>Click <b>Choose a gamemode</b> at the top of the 3D view. The XML mode opens on <b>Start from a gamemode</b>.</li>
+          <li>Click a gamemode. The common ones come first: Capture the Flag, Capture the Wool, Destroy the Core, Destroy the Monument, King of the Hill and Team Deathmatch. The rest are under <b>Other gamemodes</b>.</li>
+        </ol>
+        <p>The template adds the modules that gamemode usually uses, with no areas filled in. You draw the spawns, objectives and other regions yourself.</p>
+        <figure class="shot"><a href="assets/docs/templates.jpg?v=0.1.0"><img src="assets/docs/templates.jpg?v=0.1.0" loading="lazy" width="2000" height="634" alt="Start from a gamemode: six common templates, then 21 more under Other gamemodes, each with its short name."></a></figure>
+        <p class="aside">Blocks and items use textures from your Minecraft Java install. If PGM Pilot can't find one, item icons are drawn as outlines.</p>
+      </section>
+
+      <section id="save">
+        <h2>Save your work</h2>
+        <p>Press <kbd>⌘S</kbd> to save map.xml, or <kbd>⇧⌘S</kbd> to save it somewhere else. A dot on the world's tab means there are unsaved changes.</p>
+        <p>While a map has unsaved changes, PGM Pilot keeps a copy of them. If it closes without saving, it offers to restore them the next time you open that world.</p>
+        <p>You can open several worlds at once, each in its own tab. <kbd>⌘T</kbd> opens a new tab and <kbd>⌘W</kbd> closes one.</p>
       </section>
 
       <section id="layout">
         <h2>Finding your way</h2>
-        <p>The bar at the top switches between five modes:</p>
+        <p>The bar at the top switches between five modes. <kbd>⌘1</kbd> to <kbd>⌘5</kbd> jump straight to them.</p>
         <dl class="defs">
           <dt>Prune</dt><dd>Choose which chunks of the world to keep.</dd>
-          <dt>Regions</dt><dd>The world in 3D. Draw and edit regions, and see teams, objectives and kits in the list on the left.</dd>
+          <dt>Regions</dt><dd>The world in 3D, where you draw and edit regions.</dd>
           <dt>Modules</dt><dd>Map info, teams and every module in the map, each as a page of fields.</dd>
-          <dt>XML</dt><dd>The map.xml itself, with an outline and a list of problems.</dd>
+          <dt>XML</dt><dd>The map.xml itself, with its outline, includes and problems.</dd>
           <dt>Export</dt><dd>Checks, the map.png and the export folder.</dd>
         </dl>
-        <p>Undo and redo (<kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd>, or <kbd>Ctrl</kbd> on Windows and Linux) cover every mode.</p>
+        <p>In Regions, the list on the left holds the map's teams, regions, objectives, kits and filters; type in the box above it to narrow the list. The inspector on the right shows whatever is selected. Under the view is map.xml, with <b>Problems</b> and <b>Outline</b> tabs; the arrow at its right hides it.</p>
+        <p>Undo and redo (<kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd>) work in every mode.</p>
+        <figure class="shot"><a href="assets/docs/layout.jpg?v=0.1.0"><img src="assets/docs/layout.jpg?v=0.1.0" loading="lazy" width="2000" height="1095" alt="Grande in Regions mode: the list of teams, regions, objectives and kits on the left, the 3D view in the middle, the shapes in the inspector on the right and map.xml underneath."></a></figure>
+      </section>
+
+      <section id="view">
+        <h2>The 3D view</h2>
+        <h3 id="move">Move the camera</h3>
+        <dl class="defs">
+          <dt>Orbit</dt><dd>Drag on the world with the select tool. On a trackpad you can also hold <kbd>⌥</kbd> and scroll.</dd>
+          <dt>Pan</dt><dd>Right-drag, <kbd>⇧</kbd>-drag, or scroll with two fingers on a trackpad.</dd>
+          <dt>Zoom</dt><dd>Pinch, turn the mouse wheel, or hold <kbd>⌘</kbd> and scroll.</dd>
+          <dt>Fly</dt><dd>Hold <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> or <kbd>D</kbd> to move forward, left, back or right, and <kbd>E</kbd> or <kbd>Q</kbd> to move up or down.</dd>
+          <dt>Frame</dt><dd>Press <kbd>F</kbd> to fit the selected region in the view.</dd>
+          <dt>Face a side</dt><dd>The compass at the bottom right shows which way the camera faces. Click it to turn to the nearest side.</dd>
+        </dl>
+        <p>To see inside a build, drag the dot on the <b>Y max</b> slider at the right of the view downwards. Blocks above that height are cut away.</p>
+
+        <h3 id="layers">Layers and views</h3>
+        <p>Click <b>Layers</b> at the bottom left of the view to open the panel.</p>
+        <dl class="defs">
+          <dt>Views</dt><dd><b>Render</b> shows the world with your textures. <b>Schematic</b> draws blocks in flat colours on a dark background. <b>X-ray</b> hides chosen blocks (see below). <b>Map</b> and <b>Height</b> show the world flat, from above.</dd>
+          <dt>Overlays</dt><dd>Switch <b>Regions</b>, <b>Objectives</b> and <b>Spawns &amp; points</b> on or off, and add a <b>Chunk grid</b>.</dd>
+          <dt>Camera</dt><dd><b>Free 3D</b>, or a fixed view from the <b>Top</b>, <b>North</b>, <b>South</b>, <b>East</b> or <b>West</b>.</dd>
+          <dt>Map centre</dt><dd>The point that turned and mirrored copies of regions go around. Leave it empty to use the middle of the world. See <a href="#mirror">Copy one side to the other</a>.</dd>
+        </dl>
+        <p>The tag button at the top right of the view, or <kbd>L</kbd>, switches region labels between all regions, only the selected one, and none.</p>
+        <figure class="shot"><a href="assets/docs/layers.jpg?v=0.1.0"><img src="assets/docs/layers.jpg?v=0.1.0" loading="lazy" width="2000" height="885" alt="The Layers panel over the 3D view: five views with Render chosen, switches for regions, objectives, spawns and the chunk grid, the six camera angles and the map centre field."></a></figure>
+
+        <h3 id="xray">X-ray</h3>
+        <ol class="steps">
+          <li>In <b>Layers</b>, choose <b>X-ray</b>. A bar at the top of the view says how many block types are hidden.</li>
+          <li>Click the bar to open its list.</li>
+          <li>Choose <b>Most common</b> to hide the blocks the map is mostly made of, or <b>Objectives only</b> to show nothing but the wool, monument and core blocks and flags that map.xml names.</li>
+          <li>In <b>Most common</b>, click the eye beside a block to hide or show it.</li>
+        </ol>
+        <p><b>Objectives only</b> is a quick way to find objective blocks in places they shouldn't be.</p>
+        <figure class="shot"><a href="assets/docs/xray.jpg?v=0.1.0"><img src="assets/docs/xray.jpg?v=0.1.0" loading="lazy" width="1800" height="923" alt="Grande in X-ray, hiding 4 of 22 block types: blue and red terracotta, quartz and cyan terracotta are hidden, with each block's share of the map beside it."></a></figure>
       </section>
 
       <section id="info">
         <h2>Map info and authors</h2>
-        <p>Open <b>Modules</b>, then <b>Map info</b>. Fill in the name, the objective players see when they join, the gamemode, the version and, if you like, the date it was made.</p>
-        <p>Under <b>People</b>, type a Minecraft username in <b>Add by Minecraft username</b> and choose <b>Author</b> or <b>Contributor</b>. PGM Pilot looks up the player's UUID and stores that, with the name as a comment. Contributors can have a note on what they did.</p>
-        <figure class="shot"><img src="assets/docs/info.jpg" loading="lazy" width="1604" height="950" alt="Map info for Grande, with Obelistics as author and DiabolicForce as contributor."></figure>
+        <ol class="steps">
+          <li>Open <b>Modules</b>, then <b>Map info</b>.</li>
+          <li>Fill in the <b>Name</b>, the <b>Objective</b> players see when they join, the <b>Gamemode</b>, the <b>Version</b> and, if you like, the date it was <b>Created</b>.</li>
+          <li>Under <b>People</b>, choose <b>Author</b> or <b>Contributor</b> beside <b>Add by Minecraft username</b>, type the player's username and press <kbd>Return</kbd>.</li>
+          <li>Optionally, say what each person did in <b>What they did</b>.</li>
+        </ol>
+        <p>PGM Pilot looks up the player's UUID and stores that, with their name as a comment beside it.</p>
+        <figure class="shot"><a href="assets/docs/info.jpg?v=0.1.0"><img src="assets/docs/info.jpg?v=0.1.0" loading="lazy" width="1600" height="603" alt="Map info for Grande: name, objective, gamemode, version 1.0.1, then Obelistics as author and DiabolicForce as contributor for XML help."></a></figure>
       </section>
 
       <section id="teams">
         <h2>Teams</h2>
-        <p>Open <b>Teams</b> and use <b>+ Team</b> for each team. Give each one an id (used everywhere else in the map), a name, a colour, a maximum number of players and an overfill limit.</p>
-        <p>Changing a team's id updates every place in the map that uses it.</p>
-        <figure class="shot"><img src="assets/docs/teams.jpg" loading="lazy" width="1604" height="470" alt="The Teams page for Grande: blue-team and red-team, each with a name, colour, max and overfill."></figure>
+        <ol class="steps">
+          <li>Open <b>Modules</b>, then <b>Teams</b>.</li>
+          <li>Click <b>+ Team</b>.</li>
+          <li>Give the team an <b>ID</b>, which the rest of the map uses to refer to it, and the <b>Name</b> players see.</li>
+          <li>Choose its <b>Colour</b>, and set <b>Max</b> players and <b>Overfill</b>.</li>
+        </ol>
+        <p>Changing a team's ID renames it everywhere in the map.</p>
+        <figure class="shot"><a href="assets/docs/teams.jpg?v=0.1.0"><img src="assets/docs/teams.jpg?v=0.1.0" loading="lazy" width="1600" height="312" alt="The Teams page for Grande: blue-team and red-team, each with a name, colour, max of 32 and overfill of 40."></a></figure>
       </section>
 
       <section id="regions">
         <h2>Regions</h2>
         <h3 id="draw">Draw a region</h3>
         <ol class="steps">
-          <li>Open <b>Regions</b>. Pick a shape from the tool palette on the left of the view, or press its key.</li>
-          <li>Press on a block where the region starts and drag out its footprint.</li>
-          <li>Release, move the pointer to set the height, and click to finish.</li>
+          <li>Open <b>Regions</b>.</li>
+          <li>Pick a shape from the tool palette at the top left of the view, or press its key: <kbd>B</kbd> cuboid, <kbd>R</kbd> rectangle, <kbd>C</kbd> cylinder, <kbd>O</kbd> circle, <kbd>G</kbd> sphere, <kbd>K</kbd> block, <kbd>P</kbd> point.</li>
+          <li>Press on the block where the region starts and drag out its footprint.</li>
+          <li>Release, move the pointer up to set the height, and click.</li>
         </ol>
-        <p>Points and blocks take a single click. <kbd>Esc</kbd> cancels a shape you're drawing and <kbd>V</kbd> goes back to selecting.</p>
-        <figure class="shot"><img src="assets/docs/draw.jpg" loading="lazy" width="2000" height="1037" alt="Grande in the Regions view with nothing selected; the inspector lists the shapes and their keys."></figure>
+        <p>A block or a point takes a single click, and rectangles and circles cover every height. <kbd>Esc</kbd> cancels a shape you're drawing, and <kbd>V</kbd> goes back to the select tool.</p>
+        <figure class="shot"><a href="assets/docs/draw.jpg?v=0.1.0"><img src="assets/docs/draw.jpg?v=0.1.0" loading="lazy" width="2000" height="783" alt="A new cuboid on Grande, 7 by 5 by 11 blocks, with its handles in the view and its bounds, role and ID in the inspector."></a></figure>
 
-        <h3 id="edit">Edit a region</h3>
-        <p>Click a region in the view or in the list to select it. The inspector on the right shows its bounds, which you can type into, and its id. <b>Used by</b> lists everything in the map that refers to it.</p>
-        <p>Set a <b>Role</b> to say what the region is for: a team spawn, an observer spawn, an objective, a protected area or a kit area.</p>
-        <figure class="shot"><img src="assets/docs/region.jpg" loading="lazy" width="2000" height="1037" alt="Grande's blue-spawn selected: its members, where it's used and the two rules on it."></figure>
+        <h3 id="edit">Change its size</h3>
+        <p>Select a region by clicking it in the view or in the list, then either:</p>
+        <ul>
+          <li>type new numbers into <b>Min</b> and <b>Max</b> (or <b>Base</b>, <b>Radius</b> and <b>Height</b> for round shapes) and press <kbd>Return</kbd>, or</li>
+          <li>drag its handles in the view. Hold <kbd>⇧</kbd> to move a handle up or down.</li>
+        </ul>
+        <p>Handles snap to whole blocks. Click the <b>1</b> button in the tool palette, or press <kbd>N</kbd>, to snap to half blocks instead.</p>
+        <p>To rename a region, change its <b>ID</b>. Everything in the map that uses it is updated; <b>Used by</b> lists those places.</p>
+
+        <h3 id="role">Give it a role</h3>
+        <p>A region's <b>Role</b> says what it's for: <b>Team spawn</b>, <b>Observer spawn</b>, <b>Objective</b>, <b>Protected area</b> or <b>Kit area</b>. New regions start with <b>No role yet</b>.</p>
+        <p>To make a region a team's spawn, click that team's colour beside <b>Spawn for</b> in the inspector. PGM Pilot adds the spawn to map.xml.</p>
 
         <h3 id="combine">Combine regions</h3>
-        <p>With a region selected, <b>Combine</b> makes a union with another region, subtracts one from the other, or keeps only where they overlap. <b>+ Region</b> adds another shape to a union.</p>
-        <p>Right-click a region to duplicate it, turned by 90°, 180° or 270° or mirrored, about the middle of the map. That's the quickest way to build the second team's side from the first. To turn about a different point, set <b>Map centre</b> in the <b>Layers</b> popover.</p>
-        <p>Drag regions onto <b>Folder</b> in the list to group them.</p>
+        <p>Two regions can be combined into a new one: both together, one minus the other, or only where they overlap. There are three ways to do it:</p>
+        <ul>
+          <li>Select a region, click <b>Union</b>, <b>Subtract</b> or <b>Overlap</b> under <b>Combine</b> in the inspector, and pick the other region.</li>
+          <li>Drag one region onto another in the list and choose what to make.</li>
+          <li>Select several regions in the list (<kbd>⇧</kbd>-click for a range, <kbd>⌘</kbd>-click to add one), right-click them and choose <b>Union of these</b>.</li>
+        </ul>
+        <p>To add another shape to a union, select the union and click <b>+ Region</b> under <b>Members</b>.</p>
+        <figure class="shot"><a href="assets/docs/region.jpg?v=0.1.0"><img src="assets/docs/region.jpg?v=0.1.0" loading="lazy" width="2000" height="783" alt="Grande's blue-spawn selected: a union of one rectangle, used by two rules and a region, with Union, Subtract and Overlap under Combine."></a></figure>
+
+        <h3 id="mirror">Copy one side to the other</h3>
+        <ol class="steps">
+          <li>Right-click a region in the list.</li>
+          <li>Choose <b>Duplicate turned 90°</b>, <b>180°</b> or <b>270°</b>, or <b>Duplicate mirrored east–west</b> or <b>north–south</b>.</li>
+        </ol>
+        <p>Copies turn and mirror around the map centre. That's the middle of the world, unless you set <b>Map centre</b> in <b>Layers</b> or right-click a region and choose <b>Use as map centre</b>.</p>
+
+        <h3 id="organise">Folders and hiding</h3>
+        <p>Drag regions onto <b>Folder</b> in the list to group them. Click the eye beside a region or folder to hide it from the view. Right-click a region for <b>Frame in view</b>, <b>Show in XML</b>, <b>Duplicate</b> and the other actions. <kbd>Delete</kbd> removes the selected region, and <kbd>⌘Z</kbd> brings it back.</p>
       </section>
 
       <section id="spawns">
         <h2>Spawns</h2>
-        <p>Open <b>Modules</b>, then <b>Spawns</b>. Each team needs a spawn, and observers need one too. For each spawn, choose the team, the region players appear in (often a point or a small cylinder) and the kit they get.</p>
-        <p>The direction players face is the spawn's yaw. In <b>Regions</b>, select the spawn's region to see an arrow for it: drag the arrow to turn it, or use <b>Use camera direction</b> to face the way you're looking.</p>
-        <figure class="shot"><img src="assets/docs/spawns.jpg" loading="lazy" width="1604" height="1000" alt="Grande's Spawns page: settings for all spawns, then blue-team's spawn with its region and yaw."></figure>
+        <p>Each team needs a spawn, and observers need one too. The quickest way to make a team spawn is from its region (see <a href="#role">Give it a role</a>). To set one up on the module page instead:</p>
+        <ol class="steps">
+          <li>Open <b>Modules</b>, then <b>Spawns</b>.</li>
+          <li>Click <b>+ Team spawn</b> or <b>+ Observer spawn</b> at the bottom of the list.</li>
+          <li>Click the new spawn to open it, and choose its <b>Team</b> and the <b>Kit</b> players get.</li>
+          <li>Click <b>+ Region</b> to set where players appear: often a point or a small cylinder.</li>
+        </ol>
+        <p>Settings under <b>Every spawn</b> apply to all spawns that don't set their own.</p>
+        <figure class="shot"><a href="assets/docs/spawns.jpg?v=0.1.0"><img src="assets/docs/spawns.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Grande's spawns: Blue's spawn open, with its team, kit and switches, then its region, a cylinder, with a yaw of 0."></a></figure>
+
+        <h3 id="yaw">Set the direction players face</h3>
+        <ol class="steps">
+          <li>In <b>Regions</b>, select the spawn's region. An arrow shows the way players will face, and a bar at the top of the view gives the direction and yaw.</li>
+          <li>Drag the tip of the arrow to turn it. It moves in 15° steps; hold <kbd>⌥</kbd> for single degrees.</li>
+          <li>Or turn the camera the way players should face and click <b>Use camera direction</b>.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/spawn-yaw.jpg?v=0.1.0"><img src="assets/docs/spawn-yaw.jpg?v=0.1.0" loading="lazy" width="2000" height="783" alt="A cuboid made into Blue's spawn: the inspector shows Team spawn and the spawn using it, and the bar above the view reads Faces south, yaw 0°, pitch 0°, with Use camera direction."></a></figure>
       </section>
 
       <section id="kits">
         <h2>Kits</h2>
-        <p>Open <b>Kits</b>. Each kit is shown as an inventory: armour down the left, the 27 inventory slots, then the hotbar.</p>
-        <p>Click a slot to fill it. Search for the material, then set the amount, whether it's unbreakable, and any enchantments. Drag items to move them between slots. <b>+ Property</b> adds settings to the kit itself, such as clearing the inventory first.</p>
-        <p>A kit can be given to a team through its spawn, or to players who enter a region with the <b>Kit area</b> role.</p>
-        <figure class="shot"><img src="assets/docs/kits.jpg" loading="lazy" width="1604" height="1110" alt="Grande's spawn kit: an inventory with an iron sword selected in the first hotbar slot."></figure>
+        <ol class="steps">
+          <li>Open <b>Modules</b>, then <b>Kits</b>. Click <b>+ Kit</b>, or click a kit in the list to open it.</li>
+          <li>Click a slot in the inventory: armour down the left, the 27 inventory slots, then the hotbar along the bottom.</li>
+          <li>Type the item into <b>Material</b>, then set the <b>Amount</b>, whether it's <b>Unbreakable</b>, and any <b>Enchantments</b>. <b>+ Damage</b>, <b>+ Name</b> and <b>+ Lore</b> add more.</li>
+          <li>Drag items to move them between slots.</li>
+          <li>Add potion effects and the kit's other contents under <b>Effects &amp; more</b>.</li>
+        </ol>
+        <p>Switches such as <b>Force</b> apply to the whole kit. Use <b>+ Parents</b> to build on another kit: in Grande, blue-kit and red-kit both start from spawn.</p>
+        <p>Players get a kit from a spawn's <b>Kit</b>, from a region with a <b>Give a kit on entering</b> or <b>Lend a kit while inside</b> rule, or from a kill reward.</p>
+        <figure class="shot"><a href="assets/docs/kits.jpg?v=0.1.0"><img src="assets/docs/kits.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Grande's spawn kit: the inventory with an iron sword selected in the first hotbar slot, and its material, amount, unbreakable switch and enchantments beside it."></a></figure>
+      </section>
+
+      <section id="modules">
+        <h2>Module pages</h2>
+        <p>Every page in <b>Modules</b> works the same way:</p>
+        <ul>
+          <li>The settings at the top, under <b>Every …</b>, apply to each entry below that doesn't set its own. An entry that takes a shared value shows it with a link icon.</li>
+          <li>The list below holds the entries. Click one to open it, and use the <b>+</b> row at the bottom to add another.</li>
+          <li>Buttons such as <b>+ Team</b> or <b>+ Modes</b> add settings that aren't shown yet.</li>
+          <li>The <b>&lt;/&gt;</b> button at the top right shows the module in map.xml.</li>
+        </ul>
+        <p>To add a module the map doesn't have yet, click <b>Add module</b> at the bottom of the list on the left and choose it.</p>
       </section>
 
       <section id="objectives">
         <h2>Objectives</h2>
-        <p>If the map doesn't have the objective you want yet, use <b>Add module</b> at the bottom of the list on the left. Each module's page starts with settings shared by all of its entries (<b>For all of them</b>), followed by the entries themselves. Use the <b>+</b> buttons at the bottom of the page to add another entry.</p>
-
         <h3 id="wool">Wool</h3>
-        <p>For each wool, set the team that captures it, its colour, the wool room's location and the monument where it's placed.</p>
-        <figure class="shot"><img src="assets/docs/wools.jpg" loading="lazy" width="1604" height="1120" alt="Dorreak's Wools page: settings for all wools, then the cyan wool with its colour and location."></figure>
+        <ol class="steps">
+          <li>Open <b>Wools</b>, adding it with <b>Add module</b> if the map doesn't have it.</li>
+          <li>Click <b>+ Wool</b> and open the new wool.</li>
+          <li>Set the team that captures it (often once, under <b>Every wool</b>), its <b>Color</b>, and the <b>Location</b> of the wool in its room.</li>
+          <li>Click <b>+ Monument</b> to set where the wool is placed.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/wools.jpg?v=0.1.0"><img src="assets/docs/wools.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Dorreak's Wools page: red-team set for every wool in the group, then the cyan wool open with its colour, location and monument."></a></figure>
 
         <h3 id="monuments">Monuments</h3>
-        <p>Monuments are PGM's destroyables. Set the owning team, the region of blocks that make it up, which materials count, and how much has to be broken to complete it.</p>
-        <figure class="shot"><img src="assets/docs/monuments.jpg" loading="lazy" width="1604" height="1120" alt="Grande's Monuments page: shared settings, then blue-team's monument and its region."></figure>
+        <p>Monuments are PGM's destroyables.</p>
+        <ol class="steps">
+          <li>Open <b>Monuments (destroyables)</b>.</li>
+          <li>Under <b>Every monuments (destroyables)</b>, set what they all share: usually the <b>Materials</b> that count and the <b>Completion</b>, how much has to be broken.</li>
+          <li>Click <b>+ Monument</b> for each one and set its owner and its <b>Region</b>.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/monuments.jpg?v=0.1.0"><img src="assets/docs/monuments.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Grande's Monuments page: a shared name, ender stone and 100% completion, then Blue's and Red's monuments with their regions."></a></figure>
 
         <h3 id="cores">Cores</h3>
-        <p>Set the team, the core's region, its material and how far the lava has to leak.</p>
-        <figure class="shot"><img src="assets/docs/cores.jpg" loading="lazy" width="1604" height="1000" alt="Grande's Cores page: obsidian, a leak of 6, then blue-team's core."></figure>
+        <ol class="steps">
+          <li>Open <b>Cores</b>.</li>
+          <li>Set the shared <b>Material</b> and <b>Leak</b>, how far the lava has to flow.</li>
+          <li>Click <b>+ Core</b> for each team's core and set its team and region.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/cores.jpg?v=0.1.0"><img src="assets/docs/cores.jpg?v=0.1.0" loading="lazy" width="1600" height="831" alt="Grande's Cores page: obsidian with a leak of 6 for every core, then Blue's and Red's cores."></a></figure>
 
         <h3 id="control-points">Control points</h3>
-        <p>Give each point a name and a capture region, and set how long it takes to capture. Scoring is set once for all points.</p>
-        <figure class="shot"><img src="assets/docs/control-points.jpg" loading="lazy" width="1604" height="1080" alt="Kaskai KotH's Control points page: shared settings, then Mid Point with its capture time."></figure>
+        <ol class="steps">
+          <li>Open <b>Control points</b>.</li>
+          <li>Set what all points share under <b>Every control point</b>, such as the <b>Points</b> they score.</li>
+          <li>Add a point with the <b>+</b> row, then give it an <b>ID</b>, a <b>Name</b> and a capture region. <b>+ Capture time</b> sets how long it takes to capture.</li>
+        </ol>
+        <figure class="shot"><a href="assets/docs/control-points.jpg?v=0.1.0"><img src="assets/docs/control-points.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Kaskai KotH's Control points page: shared points, capture player and switches, then mid-hill with an 8 second capture time."></a></figure>
+      </section>
+
+      <section id="filters">
+        <h2>Filters</h2>
+        <p>A filter is a condition, such as "on red team" or "not over the void". Rules, kits and objectives use filters by their ID.</p>
+        <ol class="steps">
+          <li>Open <b>Modules</b>, then <b>Filters</b>.</li>
+          <li>Click <b>+ Filter</b> and choose a kind. They're grouped: <b>Combine</b> holds <b>All of</b>, <b>Any of</b>, <b>Not</b> and similar, and <b>Players</b> holds <b>Team filter</b>, <b>Alive</b>, <b>Crouching</b> and others.</li>
+          <li>Open the new filter, give it an ID and fill in what it checks.</li>
+        </ol>
+        <p>Click <b>+ Suggestions</b> for ready-made filters, such as "Everyone except team blue-team", and click <b>+</b> beside one to add it. <b>Where they're used</b> lists the rules that use each filter.</p>
+        <figure class="shot"><a href="assets/docs/filters.jpg?v=0.1.0"><img src="assets/docs/filters.jpg?v=0.1.0" loading="lazy" width="1600" height="931" alt="Grande's Filters page: only-blue and only-red, where each is used, and suggestions such as Everyone except team blue-team."></a></figure>
       </section>
 
       <section id="rules">
-        <h2>Filters and rules</h2>
-        <p>A filter is a condition, such as "on red team" or "not in the void". Open <b>Filters</b> and use <b>+ Filter</b>. A short list of common filters is offered under <b>Suggestions</b>. <b>Where they're used</b> shows which rules use each filter.</p>
-        <figure class="shot"><img src="assets/docs/filters.jpg" loading="lazy" width="1604" height="1380" alt="Grande's Filters page: only-blue and only-red, and where each is used."></figure>
-        <p>Rules belong to regions. Select a region in <b>Regions</b>, then use <b>+ Rule</b> in the inspector. Choose what the rule controls (entering, leaving, building and so on), the filter that decides who's allowed, and the message shown to players who aren't. For example, a spawn usually has two rules: no building, and only its own team may enter.</p>
+        <h2>Rules</h2>
+        <p>Rules belong to regions. They decide who may enter or leave, build or break, or use chests, doors and buttons there, and they can give kits or push players out.</p>
+        <ol class="steps">
+          <li>In <b>Regions</b>, select the region.</li>
+          <li>Click <b>+ Rule</b> in the inspector and choose what it controls, such as <b>Who may enter</b> or <b>Who may build and break</b>.</li>
+          <li>Choose the filter that decides who's allowed, and type the <b>Message</b> players see when they aren't.</li>
+        </ol>
+        <p>A spawn usually has two rules: nobody may build there, and only its own team may enter. Click a rule to change it, or use the buttons under it, such as <b>+ Leave</b>, to make the same rule cover more.</p>
+        <figure class="shot"><a href="assets/docs/rules.jpg?v=0.1.0"><img src="assets/docs/rules.jpg?v=0.1.0" loading="lazy" width="1400" height="1376" alt="blue-spawn's rules in the inspector: Block never, and Enter only-blue opened to show its filter, its message and buttons to add Leave, Block and Block place."></a></figure>
+        <p>Some common rules can be added in one step from <b>Help › Add to This Map</b>: <b>Deny all building</b>, <b>Deny building over the void</b>, <b>Turn off hunger</b>, <b>Keep it daytime</b>, <b>Turn off fall damage</b> and <b>Limit build height</b>.</p>
       </section>
 
       <section id="prune">
         <h2>Prune</h2>
-        <p>Open <b>Prune</b> to choose which chunks go into the exported world. Click or drag over chunks to switch them between kept and deleted. Right-drag or scroll to move around.</p>
-        <dl class="defs">
-          <dt>Keep near regions</dt><dd>Keeps every chunk within two chunks of a region with bounds.</dd>
-          <dt>Remove empty</dt><dd>Deletes chunks that contain no blocks.</dd>
-          <dt>Invert</dt><dd>Swaps kept and deleted chunks.</dd>
-          <dt>Keep all</dt><dd>Starts again with every chunk kept.</dd>
-        </dl>
-        <p>The panel on the right warns if a region or spawn would end up in a deleted chunk.</p>
-        <figure class="shot"><img src="assets/docs/prune.jpg" loading="lazy" width="2000" height="1037" alt="The Prune page for Grande: the chunk grid with the map in the middle and the selection tools on the left."></figure>
+        <p>Pruning chooses which chunks go into the exported world. The world you opened keeps all of them.</p>
+        <ol class="steps">
+          <li>Open <b>Prune</b>.</li>
+          <li>Start with one of the buttons under <b>Select</b>:
+            <dl class="defs">
+              <dt>Keep near regions</dt><dd>Keeps every chunk within two chunks of a region with bounds.</dd>
+              <dt>Remove empty</dt><dd>Deletes chunks that contain no blocks.</dd>
+              <dt>Invert</dt><dd>Swaps kept and deleted chunks.</dd>
+              <dt>Keep all</dt><dd>Starts again with every chunk kept.</dd>
+            </dl>
+          </li>
+          <li>Adjust by hand. With the brush (<kbd>B</kbd>), click or drag to flip chunks between kept and deleted. With the lasso (<kbd>L</kbd>), draw a loop to keep only the chunks inside it; hold <kbd>⇧</kbd> to keep them as well as what's already kept, or <kbd>⌥</kbd> to delete them.</li>
+          <li>Check the panel on the right. It counts the kept chunks and warns if a region or spawn would end up in a deleted chunk.</li>
+        </ol>
+        <p>Right-drag or scroll to move around, and use the buttons at the bottom right to zoom. The figures at the bottom left show how the size and the number of region files change.</p>
+        <p>Usually you'll prune and then export the whole map from <b>Export</b>. To save only the pruned world, click <b>Export pruned copy</b>. It writes a new world folder with only the kept chunks.</p>
+        <figure class="shot"><a href="assets/docs/prune.jpg?v=0.1.0"><img src="assets/docs/prune.jpg?v=0.1.0" loading="lazy" width="2000" height="1095" alt="Prune for Grande after Keep near regions: 131 of 721 chunks kept around the map, the brush and lasso at the top left, and the size going from 3.0 to 0.5 MB."></a></figure>
       </section>
 
       <section id="export">
         <h2>Export</h2>
-        <p>Open <b>Export</b>. The checks at the top confirm the proto version, that every reference in the map resolves, and how many chunks are kept.</p>
-        <p>For the map.png, use <b>Rendered</b> for an isometric picture at PGM's 290 × 246, <b>The world's map.png</b> to keep an existing one, or <b>Choose an image…</b>.</p>
-        <p>Check the folder under <b>Export to</b> and click <b>Export map</b>. The folder gets level.dat, the pruned region files, map.xml and map.png. Turn on <b>Include everything else</b> to also copy player data, stats, other dimensions and the rest of the world folder.</p>
-        <figure class="shot"><img src="assets/docs/export.jpg" loading="lazy" width="1800" height="1190" alt="The Export page for Midnight Picnic: checks passed and a rendered map.png."></figure>
+        <ol class="steps">
+          <li>Open <b>Export</b>. Check the list under <b>Ready to export</b>: the proto and Minecraft versions, that every reference in the map resolves, and how many chunks are kept.</li>
+          <li>Choose the map.png. <b>Rendered</b> is a fixed view of the kept chunks from the south-east, at the 290 × 246 PGM expects. <b>The world's map.png</b> keeps the one already in the world folder, if there is one. <b>Choose an image…</b> uses a file of your own.</li>
+          <li>Check the folder under <b>Export to</b>, and click it to choose another.</li>
+          <li>Click <b>Export map</b>.</li>
+        </ol>
+        <p>The new folder gets level.dat, the pruned region files, map.xml as it is in the editor (unsaved changes included) and map.png. Turn on <b>Include everything else</b> to also copy player data, stats, other dimensions and the rest of the world folder. Turn on <b>Also make a .zip</b> to get a zip of the folder beside it, ready to upload or send.</p>
+        <figure class="shot"><a href="assets/docs/export.jpg?v=0.1.0"><img src="assets/docs/export.jpg?v=0.1.0" loading="lazy" width="2000" height="1095" alt="Export for Midnight Picnic: three checks passed, a rendered map.png, and the folder ~/Maps/Midnight Picnic-export with the files it will hold."></a></figure>
       </section>
 
       <section id="xml">
         <h2>Editing map.xml</h2>
-        <p>Everything in the forms is stored in map.xml, and the <b>XML</b> mode edits that file directly. Changes in either place show up in the other straight away. Use it for modules the forms don't cover, or when typing is quicker.</p>
-        <p>The outline on the left jumps to any element, and <b>Problems</b> lists references that don't resolve and other mistakes. In Regions and Modules, map.xml can also be opened beside the view.</p>
-        <p>Files pulled in with <code>&lt;include&gt;</code> are left as links and aren't edited.</p>
-        <figure class="shot"><img src="assets/docs/xml.jpg" loading="lazy" width="2000" height="1037" alt="Grande's map.xml in the XML mode, with the outline on the left and problems on the right."></figure>
+        <p>Everything in the forms and the 3D view is stored in map.xml, and the <b>XML</b> mode edits that file directly. A change in one place shows in the others straight away; the green dot beside <b>map.xml</b> means they're in step. Use it for anything the forms don't cover, or when typing is quicker.</p>
+        <ul>
+          <li><b>Outline</b>, on the left, jumps to any element.</li>
+          <li><b>Rename</b>, on the right, renames the ID under the cursor everywhere it's used.</li>
+          <li><b>Problems</b> lists references that don't resolve and other mistakes.</li>
+        </ul>
+        <p>In Regions and Modules, map.xml can also be open beside your work.</p>
+        <figure class="shot"><a href="assets/docs/xml.jpg?v=0.1.0"><img src="assets/docs/xml.jpg?v=0.1.0" loading="lazy" width="2000" height="1095" alt="Grande's map.xml in XML mode: includes and the outline on the left, the file in the middle, and the proto, Rename and Problems on the right."></a></figure>
+      </section>
+
+      <section id="changes">
+        <h2>Changes since you opened it</h2>
+        <p>Open <b>XML</b>, then <b>Changes</b>, to see every line added or removed since you opened map.xml. The tab shows how many lines changed. <b>Copy diff</b> copies the changes as a unified diff, to paste into a pull request or a message.</p>
+        <figure class="shot"><a href="assets/docs/changes.jpg?v=0.1.0"><img src="assets/docs/changes.jpg?v=0.1.0" loading="lazy" width="2000" height="1095" alt="The Changes tab for Grande: two added lines, the new cuboid and the spawn that uses it, with Copy diff at the top right."></a></figure>
+      </section>
+
+      <section id="includes">
+        <h2>Includes and proto versions</h2>
+        <p>Files pulled in with <code>&lt;include&gt;</code> are listed under <b>Includes</b> in the XML mode, and are read-only. PGM reads them from the server rather than the map folder, so PGM Pilot looks for them in this order:</p>
+        <ol class="steps">
+          <li>an <code>includes</code> folder beside the map or a few folders up, as maps repositories keep them;</li>
+          <li>a folder you choose with <b>Choose…</b>;</li>
+          <li>a copy of the public includes, downloaded to <code>~/.pgm-pilot/includes</code> when you click <b>Update</b>.</li>
+        </ol>
+        <p>A map opens as the proto version it was written for. To move it to the newest, click <b>Upgrade…</b> beside <b>Proto</b>. PGM Pilot lists what changes between the two versions and what to check, then upgrades in one step. <kbd>⌘Z</kbd> undoes it.</p>
+      </section>
+
+      <section id="updates">
+        <h2>Updates and problems</h2>
+        <p>Once a day, when it starts, PGM Pilot checks GitHub for a newer release. To check now, choose <b>PGM Pilot › Check for Updates…</b>. To stop the daily check, turn off <b>Check for Updates Automatically</b> in the same menu.</p>
+        <p>To report a bug, choose <b>Help › Report a Problem…</b>.</p>
       </section>
 
       <section id="keys">
@@ -217,9 +430,16 @@
         <p>On Windows and Linux, use <kbd>Ctrl</kbd> where these say <kbd>⌘</kbd>.</p>
         <table class="keys">
           <tbody>
-            <tr><td><kbd>⌘1</kbd> to <kbd>⌘5</kbd></td><td>Prune, Regions, Modules, XML, Export</td></tr>
-            <tr><td><kbd>⌘S</kbd></td><td>Save map.xml</td></tr>
+            <tr><td><kbd>⌘O</kbd></td><td>Open a world</td></tr>
+            <tr><td><kbd>⌘T</kbd> · <kbd>⌘W</kbd></td><td>New tab · close tab</td></tr>
+            <tr><td><kbd>⌘S</kbd> · <kbd>⇧⌘S</kbd></td><td>Save map.xml · save as</td></tr>
             <tr><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td><td>Undo · redo</td></tr>
+            <tr><td><kbd>⌘1</kbd> to <kbd>⌘5</kbd></td><td>Prune, Regions, Modules, XML, Export</td></tr>
+          </tbody>
+        </table>
+        <h3>In the 3D view</h3>
+        <table class="keys">
+          <tbody>
             <tr><td><kbd>V</kbd></td><td>Select</td></tr>
             <tr><td><kbd>B</kbd></td><td>Cuboid</td></tr>
             <tr><td><kbd>R</kbd></td><td>Rectangle</td></tr>
@@ -228,8 +448,19 @@
             <tr><td><kbd>G</kbd></td><td>Sphere</td></tr>
             <tr><td><kbd>K</kbd></td><td>Block</td></tr>
             <tr><td><kbd>P</kbd></td><td>Point</td></tr>
-            <tr><td><kbd>F</kbd></td><td>Frame the selection</td></tr>
             <tr><td><kbd>Esc</kbd></td><td>Cancel drawing</td></tr>
+            <tr><td><kbd>Delete</kbd></td><td>Delete the selected region</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Frame the selection</td></tr>
+            <tr><td><kbd>N</kbd></td><td>Snap to whole or half blocks</td></tr>
+            <tr><td><kbd>L</kbd></td><td>Region labels: all, selected, none</td></tr>
+            <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · <kbd>E</kbd> <kbd>Q</kbd></td><td>Fly forward, left, back, right · up, down</td></tr>
+          </tbody>
+        </table>
+        <h3>In Prune</h3>
+        <table class="keys">
+          <tbody>
+            <tr><td><kbd>B</kbd></td><td>Brush</td></tr>
+            <tr><td><kbd>L</kbd></td><td>Lasso</td></tr>
           </tbody>
         </table>
       </section>
