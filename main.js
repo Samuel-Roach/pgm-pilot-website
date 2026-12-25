@@ -101,7 +101,7 @@ async function fillDownloads() {
     const file = row.querySelector("[data-file]");
     const link = row.querySelector("[data-link]");
     if (assets.length === 0) {
-      file.textContent = "Not in this release";
+      file.textContent = "Coming soon";
       link.setAttribute("aria-disabled", "true");
       continue;
     }
